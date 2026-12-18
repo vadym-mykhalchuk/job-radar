@@ -9,9 +9,13 @@ Modular job-board collector, cross-source deduplicator, rule-based fit scorer, a
 
 Runs completely **offline** against synthetic HTML fixtures out of the box (no personal data, no external API keys, deterministic CI) and plugs into live JS-rendered pages via the `PlaywrightBoardSource` adapter.
 
-## Sample digest output
+## Screenshots
 
 ![Job Radar HTML digest report](docs/screenshots/digest-report.png)
+
+| CLI Pipeline Run | Generated Excel Workbook (`.xlsx`) |
+|---|---|
+| ![Job Radar CLI run](docs/screenshots/cli-run.png) | ![Job Radar Excel export](docs/screenshots/excel-export.png) |
 
 ## Architecture
 
