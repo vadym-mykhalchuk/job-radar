@@ -51,3 +51,21 @@ def test_rewards_remote_junior_matching_stack_over_onsite_senior() -> None:
     assert not good_blocked and not bad_blocked
     assert good_score >= 80
     assert bad_score < 20
+
+
+def test_short_keywords_use_word_boundaries() -> None:
+    profile = ScoringProfile(target_keywords=["ai"])
+    vacancy = normalize_vacancy(
+        RawVacancy(
+            source="alpha",
+            title="Trainee QA Engineer",
+            company="Ukraine Corp",
+            url="https://alpha.example/qa",
+            location_text="Remote",
+            description="Maintain automated regression suites.",
+        )
+    )
+    score, reasons, blocked = score_vacancy(vacancy, profile)
+    assert not blocked
+    assert not any("stack match" in r for r in reasons)
+    assert score < 70
