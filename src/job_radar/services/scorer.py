@@ -5,7 +5,10 @@ from __future__ import annotations
 from job_radar.domain.models import NormalizedVacancy, ScoringProfile
 
 
-def score_vacancy(vacancy: NormalizedVacancy, profile: ScoringProfile) -> tuple[int, list[str], bool]:
+def score_vacancy(
+    vacancy: NormalizedVacancy,
+    profile: ScoringProfile,
+) -> tuple[int, list[str], bool]:
     """Return (score 0..100, explanation list, is_blocked)."""
     haystack = " ".join(
         [vacancy.title, vacancy.company, vacancy.description, " ".join(vacancy.tags)]

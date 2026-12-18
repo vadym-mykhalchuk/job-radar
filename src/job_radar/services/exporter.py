@@ -231,15 +231,26 @@ def export_html_report(
     <h1>Job Radar — Ranked Vacancy Digest</h1>
     <p class="lead">Deduplicated, remote-checked, and scored vacancies exported from SQLite.</p>
     <div class="kpis">
-      <div class="kpi"><div class="label">Ranked Vacancies</div><div class="val">{total}</div></div>
-      <div class="kpi"><div class="label">Remote Roles</div><div class="val">{remote_count}</div></div>
-      <div class="kpi"><div class="label">High Fit (70+)</div><div class="val">{high_fit}</div></div>
-      <div class="kpi"><div class="label">Duplicates Merged</div><div class="val">{dedup_saved}</div></div>
+      <div class="kpi">
+        <div class="label">Ranked Vacancies</div><div class="val">{total}</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Remote Roles</div><div class="val">{remote_count}</div>
+      </div>
+      <div class="kpi">
+        <div class="label">High Fit (70+)</div><div class="val">{high_fit}</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Duplicates Merged</div><div class="val">{dedup_saved}</div>
+      </div>
     </div>
     <div class="card">
       <table>
         <thead>
-          <tr><th>Score</th><th>Role &amp; Breakdown</th><th>Company</th><th>Location</th><th>Salary</th><th>Sources</th></tr>
+          <tr>
+            <th>Score</th><th>Role &amp; Breakdown</th><th>Company</th>
+            <th>Location</th><th>Salary</th><th>Sources</th>
+          </tr>
         </thead>
         <tbody>{"".join(rows_html)}</tbody>
       </table>

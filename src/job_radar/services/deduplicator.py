@@ -34,8 +34,12 @@ def deduplicate_vacancies(items: Iterable[NormalizedVacancy]) -> list[Normalized
                 "alternate_sources": alt_sources,
                 "tags": merged_tags,
                 # Prefer the richer record when one board omits salary or full description.
-                "salary_min": current.salary_min if current.salary_min is not None else item.salary_min,
-                "salary_max": current.salary_max if current.salary_max is not None else item.salary_max,
+                "salary_min": (
+                    current.salary_min if current.salary_min is not None else item.salary_min
+                ),
+                "salary_max": (
+                    current.salary_max if current.salary_max is not None else item.salary_max
+                ),
                 "currency": current.currency or item.currency,
                 "description": (
                     item.description

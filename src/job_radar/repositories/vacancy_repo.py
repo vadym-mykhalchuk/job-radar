@@ -201,8 +201,12 @@ class VacancyRepository:
     def stats(self) -> dict[str, int]:
         with self._connect() as conn:
             total = conn.execute("SELECT COUNT(*) FROM vacancies").fetchone()[0]
-            remote = conn.execute("SELECT COUNT(*) FROM vacancies WHERE is_remote = 1").fetchone()[0]
-            high_fit = conn.execute("SELECT COUNT(*) FROM vacancies WHERE score >= 70").fetchone()[0]
+            remote = conn.execute(
+                "SELECT COUNT(*) FROM vacancies WHERE is_remote = 1"
+            ).fetchone()[0]
+            high_fit = conn.execute(
+                "SELECT COUNT(*) FROM vacancies WHERE score >= 70"
+            ).fetchone()[0]
             runs = conn.execute("SELECT COUNT(*) FROM pipeline_runs").fetchone()[0]
         return {"total": total, "remote": remote, "high_fit_70_plus": high_fit, "runs": runs}
 

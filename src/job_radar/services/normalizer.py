@@ -59,7 +59,8 @@ def _currency_from(symbol: str | None, code: str | None) -> str | None:
 
 
 def _parse_int_amount(raw: str) -> int | None:
-    digits = re.sub(r"[^\d]", "", raw.split(".")[0].split(",")[0] if "." in raw or "," in raw else raw)
+    base = raw.split(".")[0].split(",")[0] if "." in raw or "," in raw else raw
+    digits = re.sub(r"[^\d]", "", base)
     # Treat "1 500" or "30,000" as thousands separators rather than truncating at the comma.
     if re.search(r"^\d{1,3}([,\s]\d{3})+$", raw.strip()):
         digits = re.sub(r"[^\d]", "", raw)
@@ -76,7 +77,8 @@ def parse_salary(text: str) -> tuple[int | None, int | None, str | None]:
     normalized = text.replace("\u00a0", " ")
     match = _SALARY_RANGE_RE.search(normalized)
     if match:
-        currency = _currency_from(match.group("sym_pre") or match.group("sym_mid"), match.group("code"))
+        symbol = match.group("sym_pre") or match.group("sym_mid")
+        currency = _currency_from(symbol, match.group("code"))
         lo = _parse_int_amount(match.group("lo"))
         hi = _parse_int_amount(match.group("hi"))
         if lo is not None and hi is not None and currency:

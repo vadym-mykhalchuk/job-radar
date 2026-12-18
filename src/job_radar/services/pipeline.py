@@ -20,7 +20,11 @@ logger = logging.getLogger(__name__)
 class RadarPipeline:
     """Runs one fault-isolated pass across all configured vacancy sources."""
 
-    def __init__(self, repository: VacancyRepository, profile: ScoringProfile | None = None) -> None:
+    def __init__(
+        self,
+        repository: VacancyRepository,
+        profile: ScoringProfile | None = None,
+    ) -> None:
         self._repository = repository
         self._profile = profile or ScoringProfile()
 
